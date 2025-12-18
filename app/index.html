@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>KyariaPosts</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link rel="stylesheet" href="style.css" />
+    <!-- Fuente para los iconos de material-icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+</head>
+
+<body>
+    <div class="layout">
+        <!-- Vista LOGIN -->
+        <section id="login-view" class="login-view">
+            <div class="login-card">
+                <h1>KyariaPosts</h1>
+                <p>Conecta tu cuenta para publicar en Facebook e Instagram.</p>
+                <button id="btn-connect-fb" class="fb-button" type="button">
+                    <span class="fb-icon">f</span>
+                    Conectar con Facebook
+                </button>
+            </div>
+        </section>
+
+        <!-- Vista APP -->
+        <section id="app-view" class="app-view hidden">
+            <div class="panel">
+
+                <!-- HEADER: título + botón + usuario -->
+                <div class="panel-header">
+                    <div class="panel-header-left">
+                        <h1 class="panel-title">Listado de publicaciones</h1>
+                        <div class="user-info">
+                            <img id="user-avatar" class="user-avatar" src="" alt="">
+                            <span id="user-name" class="user-name"></span>
+                        </div>
+                    </div>
+
+                    <!-- Botón + para nueva publicación -->
+                    <button id="btn-add-post" class="btn-add-post" type="button">+</button>
+                </div>
+
+
+                <!-- =============================== -->
+                <!-- CARD: Filtro para cargar shows -->
+                <!-- =============================== -->
+                <div class="filter-card">
+                    <h2 class="filter-title">Cargar shows desde ComediaTicket</h2>
+
+                    <div class="filter-row">
+                        <div class="filter-group">
+                            <label>Desde</label>
+                            <input type="date" id="fecha-desde">
+                        </div>
+
+                        <div class="filter-group">
+                            <label>Hasta</label>
+                            <input type="date" id="fecha-hasta">
+                        </div>
+
+                        <button id="btn-load-comedia" class="btn-primary">Cargar</button>
+                    </div>
+                </div>
+
+
+                <!-- LISTA DE PUBLICACIONES -->
+                <ul id="post-list" class="post-list">
+                    <!-- Se llena con JS -->
+                </ul>
+
+                <!-- FOOTER -->
+                <div class="publish-bar">
+                    <button id="btn-publish-all" class="btn-primary" type="button">
+                        Publicar
+                    </button>
+                </div>
+
+                <p id="status" class="status-text"></p>
+            </div>
+        </section>
+    </div>
+
+    <!-- 🔔 Contenedor de notificaciones custom -->
+    <div id="notify-container" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- ===================== -->
+    <!-- MODAL: CONFIRMACIÓN   -->
+    <!-- ===================== -->
+    <div id="modal-confirm" class="kp-modal hidden">
+        <div class="kp-modal-content">
+            <p id="modal-confirm-text"></p>
+            <div class="kp-buttons">
+                <button id="modal-confirm-cancel" class="kp-btn kp-btn-secondary">Cancelar</button>
+                <button id="modal-confirm-ok" class="kp-btn kp-btn-primary">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== -->
+    <!-- MODAL: INPUT (IMÁGENES) -->
+    <!-- ===================== -->
+    <div id="modal-input" class="kp-modal hidden">
+        <div class="kp-modal-content">
+            <p id="modal-input-text"></p>
+            <textarea id="modal-input-value" class="kp-input" rows="6"></textarea>
+            <div class="kp-buttons">
+                <button id="modal-input-cancel" class="kp-btn kp-btn-secondary">Cancelar</button>
+                <button id="modal-input-ok" class="kp-btn kp-btn-primary">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== -->
+    <!-- MODAL: NOTIFICACIONES -->
+    <!-- ===================== -->
+    <div id="kp-toast" class="kp-toast hidden"></div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="app.js"></script>
+    <script src="scripts.js"></script>
+
+</body>
+
+</html>
